@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPA Planner</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+<main class="planner">
+    <header>
+        <h1>GPA Planner</h1>
+        <p>Calculate your GPA and plan your academic goals.</p>
+    </header>
+    <nav class="tabs" aria-label="Calculators">
+        <button id="semester-tab" class="active" type="button" aria-pressed="true">Semester GPA</button>
+        <button id="goal-tab" type="button" aria-pressed="false">GPA Goal</button>
+    </nav>
+    <section id="semester">
+        <h2>Semester GPA Calculator</h2>
+        <p>Enter your courses, letter grades, and credit hours.</p>
+        <form id="semester-form">
+            <div id="courses"></div>
+            <button type="button" id="add-course" class="secondary">+ Add Another Class</button>
+            <div class="actions">
+                <button type="submit">Calculate GPA</button>
+                <button type="reset" class="secondary">Reset</button>
+            </div>
+        </form>
+        <div class="result" id="semester-result" aria-live="polite">Your semester GPA will appear here.</div>
+    </section>
+    <section id="goal" hidden>
+        <h2>GPA Goal Calculator</h2>
+        <p>Find out what GPA you need next term to reach your cumulative GPA goal.</p>
+        <form id="goal-form">
+            <div class="goal-fields">
+                <label>Current cumulative GPA<input id="current-gpa" type="number" min="0" max="4" step="any" placeholder="3.30" required></label>
+                <label>Completed GPA credits<input id="completed-credits" type="number" min="0" step="any" placeholder="167" required></label>
+                <label>Upcoming GPA credits<input id="upcoming-credits" type="number" min="0.01" step="any" placeholder="16" required></label>
+                <label>Desired cumulative GPA<input id="target-gpa" type="number" min="0" max="4" step="any" placeholder="3.35" required></label>
+            </div>
+            <div class="actions">
+                <button type="submit">Calculate Goal</button>
+                <button type="reset" class="secondary">Reset</button>
+            </div>
+        </form>
+        <div class="result" id="goal-result" aria-live="polite">Your required semester GPA will appear here.</div>
+    </section>
+    <footer>Uses a standard 4.0 scale with plus/minus grades. Enter only credits that count toward GPA.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+/* Page layout and shared styles */
+* { box-sizing: border-box; }
+body { margin: 0; padding: 32px 16px; background: #eef2f7; color: #243047; font-family: Arial, sans-serif; line-height: 1.5; }
+.planner { max-width: 800px; margin: auto; background: white; border-radius: 14px; padding: 28px; box-shadow: 0 4px 20px #24304718; }
+header { text-align: center; }
+h1 { color: #304c80; margin: 0; font-size: 2.2rem; }
+h2 { font-size: 1.35rem; margin-bottom: 4px; }
+p { margin-top: 4px; color: #536176; }
+/* Tabs and buttons */
+.tabs, .actions { display: flex; gap: 10px; margin: 22px 0; }
+.tabs button, .actions button { flex: 1; }
+button { font: inherit; font-weight: bold; cursor: pointer; border: 1px solid #304c80; border-radius: 7px; padding: 10px 14px; background: #304c80; color: white; }
+button:hover { filter: brightness(0.92); }
+.secondary, .tabs button:not(.active) { background: white; color: #304c80; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #7299dc; outline-offset: 2px; }
+/* Calculator input fields */
+.course-row { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 10px; align-items: end; margin-bottom: 14px; }
+label { display: block; font-size: .9rem; font-weight: bold; min-width: 0; }
+input, select { display: block; width: 100%; margin-top: 5px; padding: 10px; border: 1px solid #aeb9ca; border-radius: 6px; background: white; color: #243047; font: inherit; }
+.remove { color: #8b3030; border-color: #d6aaaa; background: white; }
+.goal-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.result { background: #eaf0fa; border-radius: 8px; padding: 20px; text-align: center; font-size: 1.15rem; font-weight: bold; white-space: pre-line; }
+footer { margin-top: 24px; border-top: 1px solid #dce2eb; padding-top: 14px; font-size: .85rem; color: #536176; }
+@media (max-width: 560px) {
+    .planner { padding: 18px; }
+    .course-row { grid-template-columns: 1fr 1fr; }
+    .course-row label:first-child { grid-column: 1 / -1; }
+    .goal-fields { grid-template-columns: 1fr; }
+}
